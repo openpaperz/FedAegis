@@ -1,0 +1,16 @@
+*.log
+!**/plot/**/*.log
+
+**/dataset/*
+!ct/dataset/*
+**/worker/*
+**/model_cur/*
+**/model_update/*
+**/ref/
+!cifar10/ref/
+# re-ignore everything under cifar10/ref so only explicitly unignored paths are tracked
+cifar10/ref/*
+!cifar10/ref/matlab/
+!cifar10/ref/matlab/**
+
+**/plot/image/*

@@ -1,0 +1,12 @@
+{
+  "inputs": [
+    {
+      "name": "x",
+      "public": true,
+      "type": "field"
+    }
+  ],
+  "output": {
+    "type": "field"
+  }
+}

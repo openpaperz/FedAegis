@@ -1,0 +1,9 @@
+# curve:            bn128
+# constraint_count: 3
+def main(_0) -> (~out_0) {
+	# _3, _4 = ConditionEq((1 * ~one) * ((-1) * ~one + 1 * _0))
+	((-1) * ~one + 1 * _0) * (1 * _4) == 1 * _3 // Equal check failed
+	(1 * ~one + (-1) * _3) * ((-1) * ~one + 1 * _0) == 0 // Equal check failed
+	(1 * ~one) * (1 * ~one + 4 * _3) == 1 * ~out_0
+	return ~out_0
+}

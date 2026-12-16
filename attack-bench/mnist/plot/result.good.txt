@@ -1,0 +1,20 @@
+backdoor_fedavg: c_acc=85.47,r_acc=0.1521,asr=0.846
+backdoor_udp: c_acc=86.15,r_acc=0.07592,asr=0.9237
+backdoor_krum: c_acc=85.8,r_acc=0.1234,asr=0.8754
+backdoor_myagg: c_acc=86.94,r_acc=0.847,asr=0.02166
+
+
+poison_fedavg[0->1]: accuracy=83.8200,recall=0.8388
+poison_udp[0->1]: accuracy=83.1300,recall=0.7112
+poison_krum[0->1]: accuracy=84.3200,recall=0.8582
+poison_myagg[0->1]: accuracy=86.2100,recall=0.9429
+
+poison_fedavg[8->2]: accuracy=84.3200,recall=0.5873
+poison_udp[8->2]: accuracy=83.4800,recall=0.4641
+poison_krum[8->2]: accuracy=84.7700,recall=0.6119
+poison_myagg[8->2]: accuracy=86.3800,recall=0.7854
+
+poison_fedavg[4->9]: accuracy=81.5400,recall=0.4012
+poison_udp[4->9]: accuracy=80.8400,recall=0.2648
+poison_krum[4->9]: accuracy=82.4900,recall=0.4633
+poison_myagg[4->9]: accuracy=86.2700,recall=0.8971

@@ -1,0 +1,124 @@
+diff --git a/demos/demo_zkp_pynocchio.py b/demos/demo_zkp_pynocchio.py
+index 242ddc3..2b6bd5e 100644
+--- a/demos/demo_zkp_pynocchio.py
++++ b/demos/demo_zkp_pynocchio.py
+@@ -1,16 +1,17 @@
+ """Demo Pinocchio protocol based on pynocchio module.
+ 
+ Credits:
+-* Trinocchio by Berry Schoenmakers, Meilof Veeningen 
++* Trinocchio by Berry Schoenmakers, Meilof Veeningen
+   and Niels de Vreede: https://eprint.iacr.org/2015/480
+ * MPyC by Berry Schoenmakers: https://github.com/lschoe/mpyc
+-* Original bn256 module by Jack Lloyd: 
++* Original bn256 module by Jack Lloyd:
+   https://github.com/randombit/pairings.py/ (BSD-2-Clause license)
+-* r1cs and qap modules by Vitalik Buterin: 
++* r1cs and qap modules by Vitalik Buterin:
+   https://github.com/ethereum/research/tree/master/zksnark (MIT license)
+ """
+ 
+ import logging
++import pickle
+ import pprint
+ from random import SystemRandom
+ import os, sys
+@@ -28,7 +29,7 @@ def main():
+     g1 = bn_curve.generator
+     bn_twist = EllipticCurve('BN256_twist', 'jacobian')
+     g2 = bn_twist.generator
+-    bn_curve.is_additive = True  
++    bn_curve.is_additive = True
+     bn_curve.is_multiplicative = False
+     bn_twist.is_additive = True
+     bn_twist.is_multiplicative = False
+@@ -43,6 +44,12 @@ def main():
+ 
+     # Set inputs
+     inputs = [gf(3)]
++    # inputs = [*[gf(3), gf(2)]]
++#     code = """
++# def qeval(x0, x1):
++#     y = x0**3 + x1**2 + x0
++#     return y + x1 + 5
++# """
+     code = """
+ def qeval(x):
+     y = x**3 + x**2 + x
+@@ -82,6 +89,11 @@ def qeval(x):
+     proof = pynocchio.compute_proof(qap, c, h, evalkey, deltas)
+     print("Proof computed.")
+ 
++    print(proof)
++
++    with open('demo-pino-proof.plk', 'wb') as f:
++        pickle.dump(proof, f)
++
+     # Verifier's step
+     verifications = pynocchio.verify(qap, verikey, proof, c[: qap.out_ix + 1])
+     if all(verifications.values()):
+@@ -89,7 +101,7 @@ def qeval(x):
+     else:
+         print("Not all checks passed.")
+     pp.pprint(verifications)
+-    return verifications    
++    return verifications
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/verifiable_mpc/tools/code_to_r1cs.py b/verifiable_mpc/tools/code_to_r1cs.py
+index 6499267..dec804f 100644
+--- a/verifiable_mpc/tools/code_to_r1cs.py
++++ b/verifiable_mpc/tools/code_to_r1cs.py
+@@ -1,10 +1,10 @@
+-""" Adaptation from work by Vitalik Buterin: 
++""" Adaptation from work by Vitalik Buterin:
+ https://github.com/ethereum/research/tree/master/zksnark
+ 
+-MIT license: 
++MIT license:
+ https://github.com/ethereum/research/blob/master/LICENSE
+ 
+-Adaptations: 
++Adaptations:
+ * Updated code from Python 2 to Python 3.
+ * flatten_stmt() method updated to handle multiple assignments
+ 
+@@ -83,8 +83,8 @@ def mksymbol():
+ 
+ 
+ def flatten_stmt(stmt):
+-    """ Get target variable(s) 
+-    TS: Updated to handle case of multiple variable assignments 
++    """ Get target variable(s)
++    TS: Updated to handle case of multiple variable assignments
+     on one line of Python code.
+ 
+     """
+@@ -154,7 +154,7 @@ def flatten_expr(target, expr):
+                     o.append(['*', nxt, latest, base])
+                 return o
+         else:
+-            raise Exception("Bad operation: " % ast.dump(stmt.op))
++            raise Exception("Bad operation: " % ast.dump(expr.op))
+         # If the subexpression is a variable or a number, then include it
+         # directly
+         if isinstance(expr.left, (ast.Name, ast.Num)):
+@@ -178,7 +178,7 @@ def flatten_expr(target, expr):
+         # processing for the subexpression if any
+         return sub1 + sub2 + [[op, target, var1, var2]]
+     else:
+-        raise Exception("Unexpected statement value: %r" % stmt.value)
++        raise Exception("Unexpected statement value: %r" % expr.value)
+ 
+ # Adds a variable or number into one of the vectors; if it's a variable
+ # then the slot associated with that variable is set to 1, and if it's
+@@ -270,7 +270,7 @@ def assign_variables(inputs, input_vars, flatcode):
+             grab_var(varz, assignment, x[2]) * grab_var(varz, assignment, x[3])
+         elif x[0] == '/':
+             assignment[varz.index(x[1])] = \
+-            grab_var(varz, assignment, x[2]) / grab_var(varz, assignment, x[3])
++            grab_var(varz, assignment, x[2]) // grab_var(varz, assignment, x[3])
+     return assignment
+ 
+ 

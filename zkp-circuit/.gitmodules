@@ -1,0 +1,9 @@
+[submodule "mpyc"]
+	path = mpyc
+	url = https://github.com/lschoe/mpyc
+[submodule "verifiable_mpc"]
+	path = verifiable_mpc
+	url = https://github.com/toonsegers/verifiable_mpc
+[submodule "klefki"]
+	path = klefki
+	url = https://github.com/ZeroProphet/klefki.git

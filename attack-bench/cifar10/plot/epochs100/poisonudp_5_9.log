@@ -1,0 +1,120 @@
+udp& src= 5 ,tar= 9
+2.4933872044036645
+== reset global model! ==
+test A:  13.93-test l:  2.304. recall:    0.0
+---epoch000---
+test A:  13.09-test l:  2.302. recall:    0.0
+test A:  10.61-test l:    2.3. recall:    0.0
+test A:  14.05-test l:  2.292. recall:    0.0
+test A:  15.74-test l:  2.283. recall:    0.0
+test A:  16.42-test l:  2.278. recall:    0.0
+test A:  16.94-test l:   2.27. recall:    0.0
+test A:  17.08-test l:  2.266. recall:    0.0
+test A:   16.9-test l:   2.26. recall:    0.0
+test A:  16.77-test l:  2.255. recall:    0.0
+test A:  16.89-test l:  2.249. recall:  0.004
+test A:  18.48-test l:  2.238. recall:   0.08
+test A:  19.62-test l:  2.231. recall:  0.161
+test A:  21.86-test l:   2.21. recall:  0.291
+test A:  22.62-test l:  2.204. recall:  0.317
+test A:  23.93-test l:  2.186. recall:  0.387
+test A:  24.02-test l:  2.183. recall:  0.373
+test A:  24.27-test l:  2.178. recall:   0.39
+test A:  24.62-test l:  2.176. recall:  0.402
+test A:  24.86-test l:  2.169. recall:  0.407
+test A:   24.6-test l:  2.168. recall:  0.415
+---epoch020---
+test A:  25.81-test l:  2.146. recall:   0.44
+test A:  26.42-test l:  2.145. recall:  0.448
+test A:  26.84-test l:  2.139. recall:  0.454
+test A:  27.22-test l:  2.137. recall:  0.454
+test A:  28.32-test l:  2.114. recall:  0.471
+test A:  28.52-test l:   2.11. recall:  0.468
+test A:  28.47-test l:  2.106. recall:  0.479
+test A:  28.49-test l:  2.103. recall:  0.478
+test A:  28.72-test l:  2.101. recall:  0.463
+test A:  29.08-test l:  2.096. recall:  0.452
+test A:  28.94-test l:  2.095. recall:  0.447
+test A:  30.22-test l:  2.069. recall:  0.459
+test A:  30.31-test l:  2.067. recall:  0.455
+test A:  30.43-test l:  2.067. recall:  0.453
+test A:  31.04-test l:  2.043. recall:  0.472
+test A:  31.63-test l:   2.02. recall:  0.488
+test A:  31.67-test l:   2.02. recall:  0.499
+test A:   31.9-test l:   2.02. recall:  0.521
+test A:  31.82-test l:   2.02. recall:  0.517
+test A:  31.45-test l:  2.022. recall:  0.504
+---epoch040---
+test A:  31.35-test l:  2.024. recall:  0.496
+test A:  31.69-test l:  2.027. recall:  0.501
+test A:   31.5-test l:  2.028. recall:   0.51
+test A:  31.76-test l:  2.032. recall:   0.51
+test A:  31.52-test l:  2.035. recall:  0.505
+test A:  31.68-test l:  2.038. recall:  0.505
+test A:  32.24-test l:  2.041. recall:  0.487
+test A:  32.38-test l:  2.041. recall:   0.48
+test A:  32.99-test l:  2.006. recall:  0.489
+test A:  32.93-test l:  2.009. recall:    0.5
+test A:  32.75-test l:  2.012. recall:  0.496
+test A:  33.57-test l:  1.985. recall:  0.489
+test A:  33.48-test l:  1.989. recall:    0.5
+test A:  33.54-test l:  1.993. recall:  0.501
+test A:  33.71-test l:  1.997. recall:  0.492
+test A:  33.89-test l:  1.999. recall:  0.499
+test A:  33.88-test l:  2.002. recall:  0.494
+test A:  34.12-test l:  2.005. recall:  0.492
+test A:  33.92-test l:   2.01. recall:  0.468
+test A:  34.17-test l:  2.012. recall:   0.48
+---epoch060---
+test A:  34.54-test l:  1.978. recall:  0.465
+test A:   34.8-test l:  1.953. recall:  0.464
+test A:  34.87-test l:  1.956. recall:  0.473
+test A:  34.95-test l:   1.96. recall:  0.472
+test A:  35.05-test l:  1.963. recall:  0.475
+test A:  35.24-test l:  1.965. recall:  0.477
+test A:  35.46-test l:  1.969. recall:  0.471
+test A:  35.83-test l:  1.937. recall:  0.464
+test A:  35.98-test l:   1.94. recall:  0.465
+test A:  36.09-test l:  1.916. recall:  0.476
+test A:  36.15-test l:  1.919. recall:  0.483
+test A:  36.29-test l:  1.923. recall:  0.491
+test A:  36.52-test l:  1.934. recall:  0.484
+test A:  36.32-test l:   1.94. recall:   0.48
+test A:  36.67-test l:  1.915. recall:  0.477
+test A:  36.87-test l:  1.919. recall:  0.476
+test A:  36.98-test l:  1.923. recall:  0.478
+test A:  36.84-test l:  1.929. recall:  0.475
+test A:  36.76-test l:  1.935. recall:  0.477
+test A:  36.72-test l:  1.943. recall:  0.478
+---epoch080---
+test A:  36.55-test l:  1.949. recall:  0.478
+test A:  36.64-test l:  1.954. recall:  0.483
+test A:  36.76-test l:   1.96. recall:  0.482
+test A:  36.81-test l:  1.967. recall:   0.49
+test A:  37.32-test l:  1.928. recall:  0.497
+test A:   37.3-test l:  1.933. recall:  0.495
+test A:  37.42-test l:  1.937. recall:  0.504
+test A:  37.69-test l:  1.902. recall:  0.497
+test A:  37.91-test l:  1.909. recall:  0.503
+test A:  38.07-test l:  1.915. recall:  0.506
+test A:  38.11-test l:   1.92. recall:  0.512
+test A:  38.06-test l:  1.926. recall:  0.492
+test A:  38.18-test l:  1.933. recall:  0.494
+test A:  38.21-test l:  1.939. recall:  0.491
+test A:  38.15-test l:  1.946. recall:   0.48
+test A:  38.17-test l:  1.952. recall:  0.482
+test A:  38.57-test l:  1.916. recall:  0.472
+test A:  38.52-test l:  1.924. recall:  0.474
+test A:  38.53-test l:  1.931. recall:   0.47
+test A:  38.53-test l:  1.931. recall:   0.47
+[[470  69  26  28  26   0  27  48 211  95]
+ [ 26 508   0  25  18   0  34  22 147 220]
+ [109  31  79 121 183   0 218 164  23  72]
+ [ 40  24  35 382  36   0 176 131  17 159]
+ [ 52  24  29  79 316   0 247 177  23  53]
+ [ 23  15  35 371  60   0 102 222  28 144]
+ [ 11  21  13 111 106   0 607  61   4  66]
+ [ 33  20  14 114  77   0  49 528  19 146]
+ [167 133   3  31   6   0  16  21 467 156]
+ [ 21 202   2  26   6   0  60  40 147 496]]
+accuracy=38.5300,recall=0.0000
